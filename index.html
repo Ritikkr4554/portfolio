@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ritik Kumar — Portfolio</title>
+  <style>
+    :root{
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #06b6d4;
+      --glass: rgba(255,255,255,0.6);
+    }
+    [data-theme="dark"]{
+      --bg: #0b1220;
+      --card: #071029;
+      --text: #e6eef8;
+      --muted: #9fb0c6;
+      --accent: #22d3ee;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;line-height:1.45;margin:0;background:linear-gradient(180deg,var(--bg),var(--bg));color:var(--text);-webkit-font-smoothing:antialiased}
+    .container{max-width:1000px;margin:36px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .avatar{width:62px;height:62px;border-radius:12px;overflow:hidden;flex:0 0 62px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{font-size:22px;margin:0}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+    .theme-toggle{background:var(--card);border:1px solid rgba(0,0,0,0.05);padding:8px;border-radius:10px;cursor:pointer}
+
+    main{display:grid;grid-template-columns:1fr 340px;gap:28px;margin-top:26px}
+    /* left */
+    .card{background:var(--card);padding:20px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.06);border:1px solid rgba(0,0,0,0.03)}
+    .hero{display:flex;gap:18px;align-items:center}
+    .hero .profile{width:110px;height:110px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    .hero .info h2{margin:0 0 6px 0}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .skill{padding:8px 10px;border-radius:999px;background:var(--glass);border:1px solid rgba(0,0,0,0.04);font-size:13px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .project{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(0,0,0,0.04)}
+    .project h4{margin:0 0 6px 0}
+    .meta{font-size:13px;color:var(--muted)}
+
+    /* right column */
+    .side .contact-list{display:flex;flex-direction:column;gap:8px}
+    a.btn{display:inline-block;padding:10px 12px;border-radius:10px;text-decoration:none;border:1px solid rgba(0,0,0,0.06);background:var(--accent);color:white;font-weight:600}
+    .socials{display:flex;gap:8px;margin-top:10px}
+    .socials a{padding:8px;border-radius:8px;background:var(--glass);text-decoration:none;font-size:14px}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:920px){main{grid-template-columns:1fr} .avatar{display:none}}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:8px;align-items:center}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--muted),transparent);margin:14px 0;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <header>
+      <div class="brand">
+        <div class="avatar">RK</div>
+        <div>
+          <h1>Ritik Kumar</h1>
+          <p class="lead">Web Developer — building responsive apps with JavaScript, React & Next.js</p>
+        </div>
+      </div>
+      <div class="row">
+        <button id="themeBtn" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card hero">
+          <div class="profile" id="profilePhoto">R</div>
+          <div class="info">
+            <h2>Hi, I'm <strong>Ritik Kumar</strong></h2>
+            <p class="muted">I am a web developer. I create fast, responsive and accessible web apps.</p>
+
+            <div class="skills" id="skillsList">
+              <!-- skills injected -->
+            </div>
+
+            <div style="margin-top:12px">
+              <a class="btn" href="#projects">See Projects</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <div class="section-title"><h3>Projects</h3><span class="muted">Recent work</span></div>
+          <div class="projects" id="projects">
+            <!-- projects injected -->
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <div class="section-title"><h3>Experience & Education</h3><span class="muted">Timeline</span></div>
+          <div>
+            <h4>Concentrix — Customer Care Executive</h4>
+            <p class="meta">6 months</p>
+            <div class="divider"></div>
+            <h4>BCA — Ranchi University</h4>
+            <p class="meta">Graduated 2024</p>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="side">
+        <div class="card">
+          <h3>Contact</h3>
+          <div class="contact-list">
+            <div><strong>Email:</strong> <a href="mailto:ritikkr4554@gmail.com">ritikkr4554@gmail.com</a></div>
+            <div><strong>Phone:</strong> <a href="tel:+918434978297">+91 84349 78297</a></div>
+            <div class="divider"></div>
+            <div>
+              <strong>Social</strong>
+              <div class="socials">
+                <a href="https://www.linkedin.com/in/ritik-kumar-64aa07220/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="https://github.com/Ritikkr4554" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <strong>Education</strong>
+              <p class="meta">BCA — Ranchi University, 2024</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Let's connect</h3>
+          <p class="muted">Interested in working together? Send a message or connect on LinkedIn.</p>
+          <div style="margin-top:12px">
+            <a class="btn" href="mailto:ritikkr4554@gmail.com">Email me</a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Ritik Kumar — Built with ❤️</div>
+    </footer>
+  </div>
+
+  <script>
+    // Data from user (already filled from your inputs)
+    const data = {
+      name: 'Ritik Kumar',
+      bio: 'I am a web developer.',
+      skills: ['HTML','CSS','JavaScript','React','NextJs','Java','Tailwind'],
+      projects: [
+        {title:'Flipkart Clone', desc:'E-commerce clone built with React and Firebase', link:'#'},
+        {title:'Amazon Clone', desc:'Shopping UI with cart functionality', link:'#'},
+        {title:'Netflix Clone', desc:'Streaming UI using TMDB API (practice)', link:'#'},
+        {title:'Calculator', desc:'Vanilla JS calculator app', link:'#'}
+      ],
+      email: 'ritikkr4554@gmail.com',
+      phone: '+918434978297',
+      linkedin: 'https://www.linkedin.com/in/ritik-kumar-64aa07220/',
+      github: 'https://github.com/Ritikkr4554'
+    };
+
+    // populate skills
+    const skillsList = document.getElementById('skillsList');
+    data.skills.forEach(s => {
+      const el = document.createElement('div'); el.className='skill'; el.textContent=s; skillsList.appendChild(el);
+    });
+
+    // populate projects
+    const projectsEl = document.getElementById('projects');
+    data.projects.forEach(p => {
+      const card = document.createElement('div'); card.className='project';
+      card.innerHTML = `<h4>${p.title}</h4><div class="meta">${p.desc}</div><div style="margin-top:8px"><a href="${p.link}" target="_blank">View</a></div>`;
+      projectsEl.appendChild(card);
+    });
+
+    // theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    const stored = localStorage.getItem('theme');
+    if(stored) root.setAttribute('data-theme', stored);
+    updateToggleIcon();
+    themeBtn.addEventListener('click', ()=>{
+      const cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', cur);
+      localStorage.setItem('theme', cur);
+      updateToggleIcon();
+    });
+    function updateToggleIcon(){
+      const cur = root.getAttribute('data-theme');
+      themeBtn.textContent = cur === 'dark' ? '☀️' : '🌙';
+    }
+
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // profile photo placeholder: if user wants to add a photo, replace #profilePhoto innerHTML with an <img>
+    // Accessibility: enable keyboard toggle
+    themeBtn.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') themeBtn.click(); });
+  </script>
+</body>
+</html>
